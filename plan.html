@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1115">
+
+    <title>Plan a Trip | Triply</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/plan.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="assets/triply-icon.svg" alt="Triply logo" class="logo-icon">
+            <span>Triply</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="plan.html" class="active">Plan a Trip</a>
+            <a href="trip.html">My Trips</a>
+            <a href="faq.html">FAQ Assistant</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="themeToggle" class="btn btn-secondary" type="button">
+                Toggle Theme
+            </button>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="plan-page">
+
+        <!-- PAGE INTRO -->
+        <section class="plan-intro">
+            <div>
+                <p class="eyebrow">YOUR NEXT ADVENTURE</p>
+                <h1>Plan your next trip.</h1>
+                <p class="section-description">
+                    Bring your travel ideas together and start building
+                    an unforgettable experience.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- TRIP DETAILS -->
+        <section class="plan-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GET STARTED</p>
+                    <h2>Trip details</h2>
+                    <p>Tell us a little about your upcoming adventure.</p>
+                </div>
+            </div>
+
+            <form id="tripForm" class="trip-form">
+
+                <div class="form-group">
+                    <label for="tripName">Trip name</label>
+                    <input
+                        type="text"
+                        id="tripName"
+                        name="tripName"
+                        placeholder="Example: Summer Vacation"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="tripDestination">Destination</label>
+                    <input
+                        type="text"
+                        id="tripDestination"
+                        name="tripDestination"
+                        placeholder="Where are you going?"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startDate">Start date</label>
+                        <input
+                            type="date"
+                            id="startDate"
+                            name="startDate"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endDate">End date</label>
+                        <input
+                            type="date"
+                            id="endDate"
+                            name="endDate"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="travelers">Number of travelers</label>
+                    <input
+                        type="number"
+                        id="travelers"
+                        name="travelers"
+                        min="1"
+                        max="50"
+                        value="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="tripDescription">Trip description</label>
+                    <textarea
+                        id="tripDescription"
+                        name="tripDescription"
+                        placeholder="What are you planning for this trip?"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Create Trip
+                </button>
+
+            </form>
+        </section>
+
+
+        <!-- PLANNING OVERVIEW -->
+        <section class="planning-overview">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR WORKSPACE</p>
+                    <h2>What's next?</h2>
+                    <p>Everything you need to organize your trip.</p>
+                </div>
+            </div>
+
+            <div class="planning-grid">
+
+                <article class="card planning-card">
+                    <div class="planning-icon">📅</div>
+                    <h3>Itinerary</h3>
+                    <p>Organize activities and build your daily schedule.</p>
+                    <span class="planning-status">Coming up next</span>
+                </article>
+
+                <article class="card planning-card">
+                    <div class="planning-icon">💰</div>
+                    <h3>Budget</h3>
+                    <p>Keep track of trip costs and shared expenses.</p>
+                    <span class="planning-status">Coming up next</span>
+                </article>
+
+                <article class="card planning-card">
+                    <div class="planning-icon">👥</div>
+                    <h3>Travel group</h3>
+                    <p>Keep everyone organized in one shared workspace.</p>
+                    <span class="planning-status">Coming up next</span>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Triply. Plan together. Travel better.</p>
+    </footer>
+
+</body>
+</html>

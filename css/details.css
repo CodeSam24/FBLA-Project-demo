@@ -1,0 +1,272 @@
+
+/* =====================================
+   TRIPLY - TRIP DETAILS & ITINERARY
+   ===================================== */
+
+.details-page {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    padding: 35px 0 70px;
+}
+
+/* BACK LINK */
+.back-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 28px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+/* PAGE INTRO */
+.details-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.details-intro h1 {
+    color: var(--text-primary);
+    font-size: clamp(28px, 4vw, 38px);
+    margin-bottom: 8px;
+}
+
+.details-intro p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.trip-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: rgba(91, 140, 255, 0.12);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* TRIP INFORMATION */
+.details-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 55px;
+}
+
+.details-info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 21px;
+}
+
+.details-info-card span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.details-info-card strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ITINERARY SECTION */
+.itinerary-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.details-section-heading {
+    margin-bottom: 20px;
+}
+
+.details-section-heading h2 {
+    color: var(--text-primary);
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.details-section-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ACTIVITY FORM */
+.activity-form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 25px;
+}
+
+.activity-form-card .form-group {
+    margin-bottom: 18px;
+}
+
+.activity-form-card .form-group label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.activity-form-card .form-group input,
+.activity-form-card .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font: inherit;
+    font-size: 14px;
+}
+
+.activity-form-card .form-group input::placeholder,
+.activity-form-card .form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.activity-form-card .form-group input:focus,
+.activity-form-card .form-group textarea:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+}
+
+.activity-form-card .form-group textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.activity-form-card .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.activity-form-card button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* ITINERARY LIST */
+.itinerary-list-section {
+    min-width: 0;
+}
+
+.itinerary-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.itinerary-list-heading h2 {
+    color: var(--text-primary);
+    font-size: 22px;
+}
+
+#activityCount {
+    color: var(--text-secondary);
+    font-size: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 7px 12px;
+}
+
+.itinerary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* EMPTY STATE */
+.empty-itinerary {
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    padding: 45px 22px;
+}
+
+.empty-itinerary-icon {
+    font-size: 35px;
+    margin-bottom: 13px;
+}
+
+.empty-itinerary h3 {
+    color: var(--text-primary);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.empty-itinerary p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE LAYOUT */
+@media (max-width: 850px) {
+    .details-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .itinerary-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .details-page {
+        width: 90%;
+        padding-top: 25px;
+    }
+
+    .details-intro {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .details-info-grid {
+        gap: 10px;
+        margin-bottom: 40px;
+    }
+
+    .details-info-card {
+        padding: 16px;
+    }
+
+    .details-info-card strong {
+        font-size: 14px;
+    }
+
+    .activity-form-card {
+        padding: 18px;
+    }
+
+    .activity-form-card .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

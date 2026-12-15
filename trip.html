@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1115">
+
+    <title>My Trips | Triply</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/trip.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="assets/triply-icon.svg"
+                 alt="Triply logo"
+                 class="logo-icon">
+            <span>Triply</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="plan.html">Plan a Trip</a>
+            <a href="trip.html" class="active">My Trips</a>
+            <a href="faq.html">FAQ Assistant</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="themeToggle"
+                    class="btn btn-secondary"
+                    type="button">
+                Toggle Theme
+            </button>
+
+            <a href="plan.html" class="btn btn-primary">
+                + New Trip
+            </a>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="trips-page">
+
+        <!-- PAGE INTRO -->
+        <section class="trips-intro">
+            <div>
+                <p class="eyebrow">YOUR TRAVEL WORKSPACE</p>
+                <h1>My Trips</h1>
+                <p>
+                    All your adventures, organized in one place.
+                    Keep track of where you're going and what's coming next.
+                </p>
+            </div>
+
+            <a href="plan.html" class="btn btn-primary">
+                + Create a Trip
+            </a>
+        </section>
+
+
+        <!-- TRIP SUMMARY -->
+        <section class="trip-summary">
+
+            <article class="card summary-card">
+                <span class="summary-label">Total Trips</span>
+                <h2 id="totalTrips">0</h2>
+                <p>Trips you've created</p>
+            </article>
+
+            <article class="card summary-card">
+                <span class="summary-label">Travelers</span>
+                <h2 id="totalTravelers">0</h2>
+                <p>Across all your trips</p>
+            </article>
+
+            <article class="card summary-card">
+                <span class="summary-label">Destinations</span>
+                <h2 id="totalDestinations">0</h2>
+                <p>Places on your list</p>
+            </article>
+
+        </section>
+
+
+        <!-- SAVED TRIPS -->
+        <section class="saved-trips-section">
+
+            <div class="trips-section-heading">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2>All Trips</h2>
+                </div>
+            </div>
+
+            <!-- JavaScript will insert saved trips here -->
+            <div id="savedTrips" class="saved-trips-grid">
+
+            </div>
+
+            <!-- Empty state -->
+            <div id="emptyTrips" class="empty-trips">
+                <div class="empty-trips-icon">✈️</div>
+
+                <h3>No trips yet</h3>
+
+                <p>
+                    Your next adventure is waiting.
+                    Create your first trip to get started.
+                </p>
+
+                <a href="plan.html" class="btn btn-primary">
+                    Plan Your First Trip
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Triply. Plan together. Travel better.</p>
+    </footer>
+
+</body>
+</html>

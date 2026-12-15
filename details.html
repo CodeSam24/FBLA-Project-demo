@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1115">
+
+    <title>Trip Details | Triply</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/details.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="assets/triply-icon.svg"
+                 alt="Triply logo"
+                 class="logo-icon">
+            <span>Triply</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="plan.html">Plan a Trip</a>
+            <a href="trip.html" class="active">My Trips</a>
+            <a href="faq.html">FAQ Assistant</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="themeToggle"
+                    class="btn btn-secondary"
+                    type="button">
+                Toggle Theme
+            </button>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="details-page">
+
+        <!-- BACK BUTTON -->
+        <a href="trip.html" class="back-link">
+            ← Back to My Trips
+        </a>
+
+
+        <!-- TRIP HEADER -->
+        <section class="details-intro">
+
+            <div>
+                <p class="eyebrow">YOUR ADVENTURE</p>
+
+                <h1 id="detailsTripName">Loading trip...</h1>
+
+                <p id="detailsDestination">
+                    Loading destination...
+                </p>
+            </div>
+
+            <div class="trip-status">
+                <span>TRIP PLANNER</span>
+            </div>
+
+        </section>
+
+
+        <!-- TRIP INFORMATION -->
+        <section class="details-info-grid">
+
+            <article class="card details-info-card">
+                <span>Start Date</span>
+                <strong id="detailsStartDate">--</strong>
+            </article>
+
+            <article class="card details-info-card">
+                <span>End Date</span>
+                <strong id="detailsEndDate">--</strong>
+            </article>
+
+            <article class="card details-info-card">
+                <span>Travelers</span>
+                <strong id="detailsTravelers">--</strong>
+            </article>
+
+        </section>
+
+
+        <!-- ITINERARY -->
+        <section class="itinerary-section">
+
+            <div class="details-section-heading">
+                <div>
+                    <p class="eyebrow">YOUR SCHEDULE</p>
+                    <h2>Trip Itinerary</h2>
+                    <p>Organize your activities and plans for each day.</p>
+                </div>
+            </div>
+
+
+            <!-- ADD ACTIVITY FORM -->
+            <div class="card activity-form-card">
+
+                <h3>Add an activity</h3>
+
+                <form id="activityForm">
+
+                    <div class="form-group">
+                        <label for="activityName">
+                            Activity name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="activityName"
+                            placeholder="Example: Visit the museum"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="activityDate">
+                                Activity date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="activityDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="activityTime">
+                                Activity time
+                            </label>
+
+                            <input
+                                type="time"
+                                id="activityTime"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="activityLocation">
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="activityLocation"
+                            placeholder="Where is it happening?"
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="activityNotes">
+                            Notes
+                        </label>
+
+                        <textarea
+                            id="activityNotes"
+                            rows="3"
+                            placeholder="Add any extra details..."
+                        ></textarea>
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary">
+                        + Add to Itinerary
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SAVED ACTIVITIES -->
+            <div class="itinerary-list-section">
+
+                <div class="itinerary-list-heading">
+                    <h3>Your Activities</h3>
+
+                    <span id="activityCount">
+                        0 activities
+                    </span>
+                </div>
+
+                <div id="itineraryList" class="itinerary-list">
+
+                </div>
+
+                <div id="emptyItinerary" class="empty-itinerary">
+
+                    <div class="empty-itinerary-icon">📅</div>
+
+                    <h3>No activities planned yet</h3>
+
+                    <p>
+                        Start building your itinerary by adding
+                        your first activity above.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Triply. Plan together. Travel better.</p>
+    </footer>
+
+</body>
+</html>

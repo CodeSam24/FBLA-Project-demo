@@ -1,0 +1,221 @@
+
+/* =====================================
+   TRIPLY - MY TRIPS PAGE
+   ===================================== */
+
+.trips-page {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 55px 0 80px;
+}
+
+/* PAGE INTRO */
+
+.trips-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.trips-intro h1 {
+    font-size: clamp(2.3rem, 4vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 10px 0;
+}
+
+.trips-intro p:not(.eyebrow) {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+/* SUMMARY CARDS */
+
+.trip-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 65px;
+}
+
+.summary-card {
+    padding: 27px;
+}
+
+.summary-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.summary-card h2 {
+    font-size: 2.3rem;
+    margin: 12px 0 5px;
+    color: var(--accent);
+}
+
+.summary-card p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* SAVED TRIPS */
+
+.saved-trips-section {
+    margin-bottom: 60px;
+}
+
+.trips-section-heading {
+    margin-bottom: 25px;
+}
+
+.trips-section-heading h2 {
+    font-size: 1.7rem;
+    margin-top: 8px;
+}
+
+.saved-trips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* INDIVIDUAL TRIP CARDS */
+
+.saved-trip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.saved-trip-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.saved-trip-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+.saved-trip-destination {
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.saved-trip-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.saved-trip-info span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+.saved-trip-info strong {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.saved-trip-description {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 0.9rem;
+    margin: 18px 0;
+}
+
+.saved-trip-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.delete-trip-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--error);
+    padding: 9px 15px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.delete-trip-btn:hover {
+    background: var(--surface-elevated);
+}
+
+/* EMPTY STATE */
+
+.empty-trips {
+    text-align: center;
+    padding: 65px 25px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.empty-trips-icon {
+    font-size: 3rem;
+    margin-bottom: 18px;
+}
+
+.empty-trips h3 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+}
+
+.empty-trips p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 400px;
+    margin: 0 auto 22px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .trip-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .saved-trips-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .trips-page {
+        padding-top: 35px;
+    }
+
+    .trips-intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .trip-summary {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .summary-card {
+        padding: 22px;
+    }
+
+    .saved-trip-card {
+        padding: 20px;
+    }
+}
