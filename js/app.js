@@ -25,6 +25,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             document.documentElement.setAttribute("data-theme", newTheme);
             localStorage.setItem("triply-theme", newTheme);
+            const settingsTheme = document.getElementById("settingsTheme");
+
+            if (settingsTheme) {
+                settingsTheme.value = newTheme;
+            }
         });
     }
 
@@ -670,12 +675,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (groupLink) {
-        groupLink.href = "trip.html";
-        groupLink.addEventListener("click", event => {
-            event.preventDefault();
-            alert("The Travel Group workspace is coming soon!");
-        });
-    }
+    groupLink.addEventListener("click", event => {
+        event.preventDefault();
+
+        const url = getActiveTripUrl("group.html");
+
+        if (url) window.location.href = url;
+    });
+}
 
 
     // =====================================
@@ -1363,6 +1370,182 @@ document.addEventListener("DOMContentLoaded", () => {
             displayChecklist();
 
         }
+
+    }
+
+
+    // =====================================
+    // FAQ ASSISTANT
+    // =====================================
+
+    const faqList = document.getElementById("faqList");
+    const faqSearch = document.getElementById("faqSearch");
+    const faqNoResults = document.getElementById("faqNoResults");
+    const faqCategories = document.querySelectorAll(".faq-category");
+
+    if (faqList && faqSearch) {
+
+        const faqData = [
+            {
+                category: "trips",
+                question: "How do I create a new trip?",
+                answer: "Go to the Plan a Trip page and enter your trip name, destination, travel dates, and number of travelers. You can also add a description. Select the create trip button to save your trip."
+            },
+            {
+                category: "trips",
+                question: "Where can I find my saved trips?",
+                answer: "Visit the My Trips page to see your saved trips. You can view their details, open the travel group workspace, or delete a trip."
+            },
+            {
+                category: "trips",
+                question: "Can I plan multiple trips?",
+                answer: "Yes! You can create and save multiple trips. Each trip has its own itinerary, budget, expenses, and travel group checklist."
+            },
+            {
+                category: "itinerary",
+                question: "How do I add an activity to my itinerary?",
+                answer: "Open a trip's itinerary from its details page. Enter the activity name, date, time, location, and any notes. Then save the activity to add it to your itinerary."
+            },
+            {
+                category: "itinerary",
+                question: "Can I organize activities by date?",
+                answer: "Yes! Activities are automatically organized by date and time so you can easily follow your trip schedule."
+            },
+            {
+                category: "itinerary",
+                question: "Can I remove an activity?",
+                answer: "Yes. Find the activity in your itinerary and select its Delete Activity button to remove it."
+            },
+            {
+                category: "budget",
+                question: "How do I set a trip budget?",
+                answer: "Open the Budget workspace for your trip. Enter your planned spending limit and save it. Your budget summary will update automatically."
+            },
+            {
+                category: "budget",
+                question: "How do I track trip expenses?",
+                answer: "Use the expense form in the Budget workspace. Enter the expense name, amount, category, and date. You can also add notes. Triply will update your total spending and remaining budget."
+            },
+            {
+                category: "budget",
+                question: "What happens if I go over my budget?",
+                answer: "Triply updates your remaining budget and spending percentage as you add expenses. If spending exceeds your budget, the remaining amount is highlighted to help you notice."
+            },
+            {
+                category: "group",
+                question: "How do I add someone to my travel group?",
+                answer: "Open the Travel Group workspace for your trip. Enter the traveler's name and email address, then add them to your group."
+            },
+            {
+                category: "group",
+                question: "What is the group checklist for?",
+                answer: "The checklist helps organize tasks before and during your trip. Add tasks, mark them as completed, and delete tasks when they are no longer needed."
+            },
+            {
+                category: "group",
+                question: "Can I remove someone from my travel group?",
+                answer: "Yes. Find the traveler in your group list and select Remove to take them off the trip."
+            }
+        ];
+
+        let activeCategory = "all";
+
+        // DISPLAY FAQ QUESTIONS
+
+        function displayFAQs() {
+
+            const searchTerm = faqSearch.value
+                .trim()
+                .toLowerCase();
+
+            const filteredFAQs = faqData.filter(faq => {
+
+                const matchesCategory =
+                    activeCategory === "all" ||
+                    faq.category === activeCategory;
+
+                const matchesSearch =
+                    faq.question.toLowerCase().includes(searchTerm) ||
+                    faq.answer.toLowerCase().includes(searchTerm);
+
+                return matchesCategory && matchesSearch;
+            });
+
+            faqList.innerHTML = "";
+
+            faqNoResults.hidden = filteredFAQs.length > 0;
+
+            filteredFAQs.forEach(faq => {
+
+                const item = document.createElement("article");
+                item.className = "faq-item";
+
+                const questionButton =
+                    document.createElement("button");
+
+                questionButton.type = "button";
+                questionButton.className = "faq-question";
+                questionButton.setAttribute("aria-expanded", "false");
+
+                const questionText = document.createElement("span");
+                questionText.textContent = faq.question;
+
+                const arrow = document.createElement("span");
+                arrow.className = "faq-arrow";
+                arrow.textContent = "⌄";
+                arrow.setAttribute("aria-hidden", "true");
+
+                questionButton.append(questionText, arrow);
+
+                const answer = document.createElement("div");
+                answer.className = "faq-answer";
+                answer.textContent = faq.answer;
+
+                questionButton.addEventListener("click", () => {
+
+                    const isOpen = item.classList.toggle("open");
+
+                    questionButton.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+                });
+
+                item.append(questionButton, answer);
+                faqList.appendChild(item);
+
+            });
+        }
+
+
+        // SEARCH QUESTIONS
+
+        faqSearch.addEventListener("input", displayFAQs);
+
+
+        // FILTER CATEGORIES
+
+        faqCategories.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                activeCategory = button.dataset.category;
+
+                faqCategories.forEach(categoryButton => {
+                    categoryButton.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                displayFAQs();
+            });
+
+        });
+
+
+        // INITIAL DISPLAY
+
+        displayFAQs();
 
     }
 

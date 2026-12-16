@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1115">
+
+    <title>FAQ Assistant | Triply</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/faq.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="assets/triply-icon.svg" alt="Triply logo">
+            <span>Triply</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="plan.html">Plan a Trip</a>
+            <a href="trip.html">My Trips</a>
+            <a href="faq.html" class="active">FAQ Assistant</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle" type="button">
+                Theme
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="faq-page">
+
+        <!-- INTRO -->
+        <section class="faq-intro">
+            <p class="eyebrow">TRIPLY SUPPORT</p>
+            <h1>How can we help?</h1>
+            <p>
+                Find answers to common questions and learn how to
+                make the most of your group trip.
+            </p>
+        </section>
+
+        <!-- SEARCH -->
+        <section class="faq-search-section">
+            <div class="faq-search">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="search"
+                    id="faqSearch"
+                    placeholder="Search for answers..."
+                    aria-label="Search frequently asked questions"
+                >
+            </div>
+        </section>
+
+        <!-- FAQ CATEGORIES -->
+        <section class="faq-content">
+
+            <div class="faq-categories">
+                <h2>Browse Topics</h2>
+
+                <button class="faq-category active" data-category="all">
+                    All Questions
+                </button>
+
+                <button class="faq-category" data-category="trips">
+                    Trip Planning
+                </button>
+
+                <button class="faq-category" data-category="itinerary">
+                    Itinerary
+                </button>
+
+                <button class="faq-category" data-category="budget">
+                    Budget & Expenses
+                </button>
+
+                <button class="faq-category" data-category="group">
+                    Travel Group
+                </button>
+            </div>
+
+            <!-- QUESTIONS -->
+            <div class="faq-questions-section">
+                <div class="faq-section-heading">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Choose a question to view its answer.</p>
+                </div>
+
+                <div class="faq-list" id="faqList">
+                    <!-- Questions will be added with JavaScript -->
+                </div>
+
+                <div class="faq-no-results" id="faqNoResults" hidden>
+                    <h3>No results found</h3>
+                    <p>Try searching with a different keyword.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- HELP SECTION -->
+        <section class="faq-help">
+            <div>
+                <h2>Still have questions?</h2>
+                <p>
+                    We're here to help you make group travel
+                    planning easier.
+                </p>
+            </div>
+
+            <a href="plan.html" class="btn btn-primary">
+                Start Planning
+            </a>
+        </section>
+
+    </main>
+
+</body>
+</html>
