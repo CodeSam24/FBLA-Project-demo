@@ -11,7 +11,9 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/trip.css">
 
+    <link rel="stylesheet" href="css/settings.css">
     <script src="js/app.js" defer></script>
+    <script src="js/settings.js" defer></script>
 </head>
 
 <body>
@@ -33,15 +35,17 @@
         </nav>
 
         <div class="header-actions">
-            <button id="themeToggle"
-                    class="btn btn-secondary"
-                    type="button">
-                Toggle Theme
+
+            <button
+                class="theme-toggle settings-toggle"
+                id="settingsToggle"
+                type="button"
+                aria-label="Open settings"
+                title="Settings"
+            >
+                ⚙
             </button>
 
-            <a href="plan.html" class="btn btn-primary">
-                + New Trip
-            </a>
         </div>
     </header>
 
@@ -131,5 +135,86 @@
         <p>© 2026 Triply. Plan together. Travel better.</p>
     </footer>
 
+    <!-- =====================================
+     TRIPLY SETTINGS DRAWER
+===================================== -->
+
+<div class="settings-overlay" id="settingsOverlay" aria-hidden="true"></div>
+
+<aside class="settings-drawer" id="settingsDrawer" aria-hidden="true">
+
+    <div class="settings-header">
+        <div>
+            <p class="settings-eyebrow">TRIPLY</p>
+            <h2>Settings</h2>
+        </div>
+
+        <button
+            class="settings-close"
+            id="settingsClose"
+            type="button"
+            aria-label="Close settings"
+        >
+            &times;
+        </button>
+    </div>
+
+    <div class="settings-content">
+
+        <section class="settings-section">
+            <h3>Appearance</h3>
+
+            <div class="settings-option">
+                <div>
+                    <h4>Theme</h4>
+                    <p>Choose how Triply looks.</p>
+                </div>
+
+                <select id="settingsTheme">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h3>Preferences</h3>
+
+            <div class="settings-option">
+                <div>
+                    <h4>Default travelers</h4>
+                    <p>Your preferred starting group size.</p>
+                </div>
+
+                <select id="defaultTravelers">
+                    <option value="1">1 traveler</option>
+                    <option value="2">2 travelers</option>
+                    <option value="3">3 travelers</option>
+                    <option value="4">4 travelers</option>
+                    <option value="5">5 travelers</option>
+                    <option value="6">6 travelers</option>
+                    <option value="7">7 travelers</option>
+                    <option value="8">8 travelers</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h3>About Triply</h3>
+
+            <div class="settings-about">
+                <img src="assets/triply-icon.svg" alt="Triply icon">
+
+                <div>
+                    <h4>Triply</h4>
+                    <p>Make memories together.</p>
+                    <span>Version 1.0</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</aside>
 </body>
 </html>
