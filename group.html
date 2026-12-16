@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1115">
+
+    <title>Travel Group | Triply</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/group.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="assets/triply-icon.svg" alt="Triply logo" class="logo-icon">
+            <span>Triply</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="plan.html">Plan a Trip</a>
+            <a href="trip.html" class="active">My Trips</a>
+            <a href="faq.html">FAQ Assistant</a>
+        </nav>
+
+        <button id="themeToggle" class="btn btn-secondary" type="button">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="group-page">
+
+        <a href="trip.html" class="back-link">← Back to My Trips</a>
+
+        <section class="group-intro">
+            <p class="section-eyebrow">TRIP MANAGEMENT</p>
+            <h1>Travel Group</h1>
+            <p id="groupTripDestination">
+                Organize everyone joining your adventure.
+            </p>
+        </section>
+
+        <!-- GROUP SUMMARY -->
+
+        <section class="group-summary">
+
+            <article class="card group-summary-card">
+                <span>Total Travelers</span>
+                <strong id="groupMemberCount">0</strong>
+            </article>
+
+            <article class="card group-summary-card">
+                <span>Trip Destination</span>
+                <strong id="groupDestination">—</strong>
+            </article>
+
+        </section>
+
+        <!-- ADD TRAVELER -->
+
+        <section class="group-panel">
+
+            <div class="group-section-heading">
+                <h2>Add a Traveler</h2>
+                <p>Add people who are joining this trip.</p>
+            </div>
+
+            <form id="travelerForm">
+
+                <div class="form-group">
+                    <label for="travelerName">Full Name</label>
+                    <input
+                        type="text"
+                        id="travelerName"
+                        placeholder="Enter traveler name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="travelerEmail">Email Address (Optional)</label>
+                    <input
+                        type="email"
+                        id="travelerEmail"
+                        placeholder="example@email.com"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    + Add Traveler
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- TRAVELERS -->
+
+        <section class="group-panel">
+
+            <div class="group-section-heading">
+                <h2>Travelers</h2>
+                <p>Everyone included in this trip.</p>
+            </div>
+
+            <div id="travelerList" class="traveler-list"></div>
+
+            <div id="emptyTravelers" class="group-empty-state">
+                <h3>No travelers added yet</h3>
+                <p>Add your first group member above.</p>
+            </div>
+
+        </section>
+
+        <!-- GROUP CHECKLIST -->
+
+        <section class="group-panel">
+
+            <div class="group-section-heading">
+                <h2>Group Checklist</h2>
+                <p>Keep track of things your group needs to prepare.</p>
+            </div>
+
+            <form id="checklistForm">
+
+                <div class="form-group">
+                    <label for="checklistTask">Task</label>
+                    <input
+                        type="text"
+                        id="checklistTask"
+                        placeholder="Example: Confirm hotel reservation"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    + Add Task
+                </button>
+
+            </form>
+
+            <div id="checklistList" class="checklist-list"></div>
+
+            <div id="emptyChecklist" class="group-empty-state">
+                <h3>No tasks yet</h3>
+                <p>Add a task to start organizing your group.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Triply. Plan together. Travel better.</p>
+    </footer>
+
+</body>
+</html>

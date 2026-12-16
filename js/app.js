@@ -377,13 +377,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 const detailsButton = document.createElement("a");
-detailsButton.className = "view-trip-btn";
-detailsButton.textContent = "View Details";
-detailsButton.href =
-    `details.html?id=${encodeURIComponent(trip.id)}`;
+                detailsButton.className = "view-trip-btn";
+                detailsButton.textContent = "View Details";
+                detailsButton.href =
+                    `details.html?id=${encodeURIComponent(trip.id)}`;
+                const groupButton = document.createElement("a");
+                groupButton.className = "view-trip-btn";
+                groupButton.textContent = "Travel Group";
+                groupButton.href =
+                    `group.html?id=${encodeURIComponent(trip.id)}`;
 
-actions.append(detailsButton, deleteButton);
-
+                actions.append(detailsButton, groupButton, deleteButton);
                 card.append(
                     heading,
                     destination,
@@ -608,6 +612,758 @@ actions.append(detailsButton, deleteButton);
 
             displayActivities();
         }
+    }
+    
+
+    // =====================================
+    // PLANNING WORKSPACE LINKS
+    // =====================================
+
+    const itineraryLink = document.getElementById("itineraryLink");
+    const budgetLink = document.getElementById("budgetLink");
+    const groupLink = document.getElementById("groupLink");
+
+    function getActiveTripUrl(page) {
+        const activeTripId = localStorage.getItem("triply-active-trip");
+
+        if (!activeTripId) {
+            alert("Please create a trip first.");
+            return null;
+        }
+
+        const trips = JSON.parse(
+            localStorage.getItem("triply-trips") || "[]"
+        );
+
+        const tripExists = trips.some(trip => trip.id === activeTripId);
+
+        if (!tripExists) {
+            alert("Your selected trip could not be found.");
+            return null;
+        }
+
+        return `${page}?id=${encodeURIComponent(activeTripId)}`;
+    }
+
+    if (itineraryLink) {
+        itineraryLink.href = "trip.html";
+
+        itineraryLink.addEventListener("click", event => {
+            event.preventDefault();
+
+            const url = getActiveTripUrl("details.html");
+
+            if (url) window.location.href = url;
+        });
+    }
+
+    if (budgetLink) {
+        budgetLink.href = "budget.html";
+
+        budgetLink.addEventListener("click", event => {
+            event.preventDefault();
+
+            const url = getActiveTripUrl("budget.html");
+
+            if (url) window.location.href = url;
+        });
+    }
+
+    if (groupLink) {
+        groupLink.href = "trip.html";
+        groupLink.addEventListener("click", event => {
+            event.preventDefault();
+            alert("The Travel Group workspace is coming soon!");
+        });
+    }
+
+
+    // =====================================
+    // TRIP BUDGET & EXPENSE TRACKER
+    // =====================================
+
+    const budgetForm = document.getElementById("budgetForm");
+    const expenseForm = document.getElementById("expenseForm");
+
+    if (budgetForm && expenseForm) {
+
+        const params = new URLSearchParams(window.location.search);
+        const tripId = params.get("id");
+
+        const destinationElement =
+            document.getElementById("budgetTripDestination");
+
+        const budgetTotal =
+            document.getElementById("budgetTotal");
+
+        const spentTotal =
+            document.getElementById("spentTotal");
+
+        const remainingTotal =
+            document.getElementById("remainingTotal");
+
+        const budgetPercentage =
+            document.getElementById("budgetPercentage");
+
+        const progressFill =
+            document.getElementById("budgetProgressFill");
+
+        const tripBudgetInput =
+            document.getElementById("tripBudget");
+
+        const expenseList =
+            document.getElementById("expenseList");
+
+        const expenseCount =
+            document.getElementById("expenseCount");
+
+        const emptyExpenses =
+            document.getElementById("emptyExpenses");
+
+
+        // LOAD TRIPS
+
+        function getBudgetTrips() {
+            try {
+                const trips = JSON.parse(
+                    localStorage.getItem("triply-trips") || "[]"
+                );
+
+                return Array.isArray(trips) ? trips : [];
+
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveBudgetTrips(trips) {
+            localStorage.setItem(
+                "triply-trips",
+                JSON.stringify(trips)
+            );
+        }
+
+        let trips = getBudgetTrips();
+
+        let currentTrip = trips.find(
+            trip => trip.id === tripId
+        );
+
+
+        // CHECK TRIP
+
+        if (!currentTrip) {
+
+            destinationElement.textContent =
+                "Trip not found. Please return to My Trips.";
+
+            budgetForm.style.display = "none";
+            expenseForm.style.display = "none";
+
+        } else {
+
+            if (!Array.isArray(currentTrip.expenses)) {
+                currentTrip.expenses = [];
+            }
+
+            if (typeof currentTrip.budget !== "number") {
+                currentTrip.budget = 0;
+            }
+
+            destinationElement.textContent =
+                `Managing expenses for ${currentTrip.destination}`;
+
+            tripBudgetInput.value =
+                currentTrip.budget || "";
+
+
+            // SAVE CURRENT TRIP
+
+            function updateSavedTrip() {
+
+                trips = getBudgetTrips();
+
+                const tripIndex = trips.findIndex(
+                    trip => trip.id === tripId
+                );
+
+                if (tripIndex !== -1) {
+                    trips[tripIndex] = currentTrip;
+                    saveBudgetTrips(trips);
+                }
+            }
+
+
+            // UPDATE BUDGET SUMMARY
+
+            function updateBudgetSummary() {
+
+                const totalBudget =
+                    Number(currentTrip.budget) || 0;
+
+                const totalSpent =
+                    currentTrip.expenses.reduce(
+                        (total, expense) =>
+                            total + Number(expense.amount),
+                        0
+                    );
+
+                const remaining =
+                    totalBudget - totalSpent;
+
+                const percentage =
+                    totalBudget > 0
+                        ? (totalSpent / totalBudget) * 100
+                        : 0;
+
+                budgetTotal.textContent =
+                    `$${totalBudget.toFixed(2)}`;
+
+                spentTotal.textContent =
+                    `$${totalSpent.toFixed(2)}`;
+
+                remainingTotal.textContent =
+                    `$${remaining.toFixed(2)}`;
+
+                budgetPercentage.textContent =
+                    `${Math.round(percentage)}%`;
+
+                progressFill.style.width =
+                    `${Math.min(percentage, 100)}%`;
+
+                if (remaining < 0) {
+                    remainingTotal.style.color =
+                        "var(--error)";
+                } else {
+                    remainingTotal.style.color =
+                        "var(--success)";
+                }
+            }
+
+
+            // DISPLAY EXPENSES
+
+            function displayExpenses() {
+
+                expenseList.innerHTML = "";
+
+                const expenses = [...currentTrip.expenses].sort(
+                    (a, b) => b.date.localeCompare(a.date)
+                );
+
+                expenseCount.textContent =
+                    `${expenses.length} ${
+                        expenses.length === 1
+                            ? "expense"
+                            : "expenses"
+                    }`;
+
+                emptyExpenses.style.display =
+                    expenses.length === 0 ? "block" : "none";
+
+                expenses.forEach(expense => {
+
+                    const card = document.createElement("article");
+                    card.className = "expense-card";
+
+                    const info = document.createElement("div");
+                    info.className = "expense-info";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = expense.name;
+
+                    const category = document.createElement("p");
+                    category.textContent =
+                        `${expense.category} • ${expense.date}`;
+
+                    const notes = document.createElement("p");
+                    notes.textContent =
+                        expense.notes || "No additional notes.";
+
+                    const amount = document.createElement("strong");
+                    amount.className = "expense-amount";
+                    amount.textContent =
+                        `$${Number(expense.amount).toFixed(2)}`;
+
+                    const deleteButton =
+                        document.createElement("button");
+
+                    deleteButton.type = "button";
+                    deleteButton.className = "delete-expense-btn";
+                    deleteButton.textContent = "Delete";
+
+                    deleteButton.addEventListener("click", () => {
+
+                        const confirmed = confirm(
+                            `Delete "${expense.name}"?`
+                        );
+
+                        if (!confirmed) return;
+
+                        currentTrip.expenses =
+                            currentTrip.expenses.filter(
+                                item => item.id !== expense.id
+                            );
+
+                        updateSavedTrip();
+                        displayExpenses();
+                        updateBudgetSummary();
+                    });
+
+                    info.append(heading, category, notes);
+
+                    card.append(
+                        info,
+                        amount,
+                        deleteButton
+                    );
+
+                    expenseList.appendChild(card);
+
+                });
+
+            }
+
+
+            // SAVE BUDGET
+
+            budgetForm.addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                const amount =
+                    Number(tripBudgetInput.value);
+
+                if (!Number.isFinite(amount) || amount < 0) {
+                    alert("Please enter a valid budget.");
+                    return;
+                }
+
+                currentTrip.budget = amount;
+
+                updateSavedTrip();
+                updateBudgetSummary();
+
+                alert("Your trip budget has been saved!");
+            });
+
+
+            // ADD EXPENSE
+
+            expenseForm.addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                const name =
+                    document.getElementById("expenseName")
+                        .value.trim();
+
+                const amount =
+                    Number(document.getElementById("expenseAmount").value);
+
+                const category =
+                    document.getElementById("expenseCategory").value;
+
+                const date =
+                    document.getElementById("expenseDate").value;
+
+                const notes =
+                    document.getElementById("expenseNotes")
+                        .value.trim();
+
+                if (
+                    !name ||
+                    !Number.isFinite(amount) ||
+                    amount <= 0 ||
+                    !category ||
+                    !date
+                ) {
+                    alert("Please complete all required expense fields.");
+                    return;
+                }
+
+                if (
+                    date < currentTrip.startDate ||
+                    date > currentTrip.endDate
+                ) {
+                    alert("Choose a date within your trip dates.");
+                    return;
+                }
+
+                const newExpense = {
+                    id: crypto.randomUUID
+                        ? crypto.randomUUID()
+                        : Date.now().toString(),
+
+                    name,
+                    amount,
+                    category,
+                    date,
+                    notes
+                };
+
+                currentTrip.expenses.push(newExpense);
+
+                try {
+
+                    updateSavedTrip();
+
+                    expenseForm.reset();
+
+                    displayExpenses();
+                    updateBudgetSummary();
+
+                } catch (error) {
+
+                    currentTrip.expenses.pop();
+
+                    alert(
+                        "We couldn't save this expense. Please try again."
+                    );
+                }
+
+            });
+
+
+            // INITIAL DISPLAY
+
+            displayExpenses();
+            updateBudgetSummary();
+
+        }
+
+    }
+
+    
+    // =====================================
+    // TRAVEL GROUP MANAGEMENT
+    // =====================================
+
+    const travelerForm = document.getElementById("travelerForm");
+    const checklistForm = document.getElementById("checklistForm");
+
+    if (travelerForm && checklistForm) {
+
+        const params = new URLSearchParams(window.location.search);
+        const tripId = params.get("id");
+
+        const destinationElement =
+            document.getElementById("groupTripDestination");
+
+        const groupDestination =
+            document.getElementById("groupDestination");
+
+        const memberCount =
+            document.getElementById("groupMemberCount");
+
+        const travelerList =
+            document.getElementById("travelerList");
+
+        const emptyTravelers =
+            document.getElementById("emptyTravelers");
+
+        const checklistList =
+            document.getElementById("checklistList");
+
+        const emptyChecklist =
+            document.getElementById("emptyChecklist");
+
+
+        // LOAD TRIPS
+
+        function getGroupTrips() {
+            try {
+                const trips = JSON.parse(
+                    localStorage.getItem("triply-trips") || "[]"
+                );
+
+                return Array.isArray(trips) ? trips : [];
+
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveGroupTrips(trips) {
+            localStorage.setItem(
+                "triply-trips",
+                JSON.stringify(trips)
+            );
+        }
+
+        let trips = getGroupTrips();
+
+        let currentTrip = trips.find(
+            trip => trip.id === tripId
+        );
+
+
+        // CHECK TRIP
+
+        if (!currentTrip) {
+
+            destinationElement.textContent =
+                "Trip not found. Please return to My Trips.";
+
+            travelerForm.style.display = "none";
+            checklistForm.style.display = "none";
+
+        } else {
+
+            if (!Array.isArray(currentTrip.members)) {
+                currentTrip.members = [];
+            }
+
+            if (!Array.isArray(currentTrip.checklist)) {
+                currentTrip.checklist = [];
+            }
+
+            destinationElement.textContent =
+                `Organizing the group for ${currentTrip.destination}`;
+
+            groupDestination.textContent =
+                currentTrip.destination;
+
+
+            // SAVE TRIP
+
+            function updateGroupTrip() {
+
+                trips = getGroupTrips();
+
+                const tripIndex = trips.findIndex(
+                    trip => trip.id === tripId
+                );
+
+                if (tripIndex !== -1) {
+                    trips[tripIndex] = currentTrip;
+                    saveGroupTrips(trips);
+                }
+            }
+
+
+            // DISPLAY TRAVELERS
+
+            function displayTravelers() {
+
+                travelerList.innerHTML = "";
+
+                memberCount.textContent =
+                    currentTrip.members.length;
+
+                emptyTravelers.style.display =
+                    currentTrip.members.length === 0
+                        ? "block"
+                        : "none";
+
+                currentTrip.members.forEach(member => {
+
+                    const card = document.createElement("article");
+                    card.className = "traveler-card";
+
+                    const info = document.createElement("div");
+                    info.className = "traveler-info";
+
+                    const name = document.createElement("h3");
+                    name.textContent = member.name;
+
+                    const email = document.createElement("p");
+                    email.textContent =
+                        member.email || "No email provided";
+
+                    info.append(name, email);
+
+                    const deleteButton =
+                        document.createElement("button");
+
+                    deleteButton.type = "button";
+                    deleteButton.className = "delete-traveler-btn";
+                    deleteButton.textContent = "Remove";
+
+                    deleteButton.addEventListener("click", () => {
+
+                        const confirmed = confirm(
+                            `Remove ${member.name} from this trip?`
+                        );
+
+                        if (!confirmed) return;
+
+                        currentTrip.members =
+                            currentTrip.members.filter(
+                                item => item.id !== member.id
+                            );
+
+                        updateGroupTrip();
+                        displayTravelers();
+                    });
+
+                    card.append(info, deleteButton);
+                    travelerList.appendChild(card);
+
+                });
+            }
+
+
+            // ADD TRAVELER
+
+            travelerForm.addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                const name =
+                    document.getElementById("travelerName")
+                        .value.trim();
+
+                const email =
+                    document.getElementById("travelerEmail")
+                        .value.trim();
+
+                if (!name) {
+                    alert("Please enter a traveler's name.");
+                    return;
+                }
+
+                const newMember = {
+                    id: crypto.randomUUID
+                        ? crypto.randomUUID()
+                        : Date.now().toString(),
+                    name,
+                    email
+                };
+
+                currentTrip.members.push(newMember);
+
+                try {
+
+                    updateGroupTrip();
+
+                    travelerForm.reset();
+                    displayTravelers();
+
+                } catch (error) {
+
+                    currentTrip.members.pop();
+
+                    alert("We couldn't save this traveler.");
+                }
+
+            });
+
+
+            // DISPLAY CHECKLIST
+
+            function displayChecklist() {
+
+                checklistList.innerHTML = "";
+
+                emptyChecklist.style.display =
+                    currentTrip.checklist.length === 0
+                        ? "block"
+                        : "none";
+
+                currentTrip.checklist.forEach(task => {
+
+                    const item = document.createElement("article");
+                    item.className = "checklist-item";
+
+                    if (task.completed) {
+                        item.classList.add("completed");
+                    }
+
+                    const taskLabel = document.createElement("label");
+                    taskLabel.className = "checklist-task";
+
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.checked = task.completed;
+
+                    const taskText = document.createElement("span");
+                    taskText.textContent = task.name;
+
+                    taskLabel.append(taskText, checkbox);
+
+                    checkbox.addEventListener("change", () => {
+
+                        task.completed = checkbox.checked;
+
+                        updateGroupTrip();
+                        displayChecklist();
+                    });
+
+                    const deleteButton =
+                        document.createElement("button");
+
+                    deleteButton.type = "button";
+                    deleteButton.className = "delete-task-btn";
+                    deleteButton.textContent = "Delete";
+
+                    deleteButton.addEventListener("click", () => {
+
+                        currentTrip.checklist =
+                            currentTrip.checklist.filter(
+                                existing => existing.id !== task.id
+                            );
+
+                        updateGroupTrip();
+                        displayChecklist();
+                    });
+
+                    item.append(taskLabel, deleteButton);
+                    checklistList.appendChild(item);
+
+                });
+            }
+
+
+            // ADD CHECKLIST TASK
+
+            checklistForm.addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                const taskName =
+                    document.getElementById("checklistTask")
+                        .value.trim();
+
+                if (!taskName) {
+                    alert("Please enter a task.");
+                    return;
+                }
+
+                const newTask = {
+                    id: crypto.randomUUID
+                        ? crypto.randomUUID()
+                        : Date.now().toString(),
+                    name: taskName,
+                    completed: false
+                };
+
+                currentTrip.checklist.push(newTask);
+
+                try {
+
+                    updateGroupTrip();
+
+                    checklistForm.reset();
+                    displayChecklist();
+
+                } catch (error) {
+
+                    currentTrip.checklist.pop();
+
+                    alert("We couldn't save this task.");
+                }
+
+            });
+
+
+            // INITIAL DISPLAY
+
+            displayTravelers();
+            displayChecklist();
+
+        }
+
     }
 
 });

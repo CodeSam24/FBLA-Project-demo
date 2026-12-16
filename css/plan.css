@@ -142,6 +142,39 @@
     font-weight: 600;
 }
 
+/* DARK FORM INPUTS */
+
+.form-group input,
+.form-group textarea {
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+}
+
+.workspace-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.workspace-link:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 850px) {
@@ -177,22 +210,3 @@
     }
 }
 
-/* DARK FORM INPUTS */
-
-.form-group input,
-.form-group textarea {
-    background: var(--surface-elevated);
-    color: var(--text-primary);
-    border: 1px solid var(--border);
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: var(--text-muted);
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: 2px solid var(--accent);
-    border-color: var(--accent);
-}

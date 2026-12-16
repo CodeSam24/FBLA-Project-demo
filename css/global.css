@@ -196,13 +196,16 @@ p {
     box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.15);
 }
 
+
 /* HEADER */
 .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 0;
+    gap: 30px;
+    padding: 20px 4%;
     border-bottom: 1px solid var(--border);
+    width: 100%;
 }
 
 .logo {
@@ -211,12 +214,42 @@ p {
     gap: 12px;
     font-size: 25px;
     font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .logo-icon {
     color: var(--accent);
     font-size: 30px;
 }
+
+.header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex: 1;
+}
+
+.header nav a {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.header nav a:hover,
+.header nav a.active {
+    color: var(--accent);
+}
+
+.header #themeToggle {
+    flex-shrink: 0;
+}
+
+
+
 
 /* GRID */
 .grid {
@@ -268,6 +301,19 @@ p {
     .grid-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .header {
+    flex-wrap: wrap;
+    gap: 16px;
+    }
+
+    .header nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    }
 }
 
 @media (max-width: 600px) {
@@ -296,5 +342,17 @@ p {
     .header {
         flex-wrap: wrap;
         gap: 16px;
+    }
+
+    .header {
+    padding: 16px 5%;
+    }
+
+    .header nav {
+        gap: 14px;
+    }
+
+    .header nav a {
+        font-size: 13px;
     }
 }
