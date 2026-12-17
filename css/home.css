@@ -165,8 +165,7 @@ body {
     min-height: 430px;
     background:
         linear-gradient(0deg, rgba(5, 10, 20, 0.85), transparent 70%),
-        url("../assets/mountain-scene.svg") center / cover no-repeat,
-        linear-gradient(135deg, #182f50, #527fa7);
+        url("../assets/home-hero.png") center / cover no-repeat;
 }
 
 .image-overlay {
