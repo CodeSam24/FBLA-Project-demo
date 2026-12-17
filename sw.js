@@ -3,7 +3,7 @@
    TRIPLY - SERVICE WORKER
    ===================================== */
 
-const CACHE_NAME = "triply-v2";
+const CACHE_NAME = "triply-v3";
 
 const APP_FILES = [
     "./",
@@ -28,7 +28,9 @@ const APP_FILES = [
     "./assets/triply-icon.svg",
     "./assets/mountain-scene.svg",
     "./assets/coast-scene.svg",
-    "./app.webmanifest"
+    "./app.webmanifest",
+    "./assets/icon-192.png",
+    "./assets/icon-512.png",
 ];
 
 // INSTALL: Cache the app files
