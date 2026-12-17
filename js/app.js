@@ -105,6 +105,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const tripForm = document.getElementById("tripForm");
 
+            // LOAD DEFAULT TRAVELER PREFERENCE
+        const travelersInput = document.getElementById("travelers");
+        const savedDefaultTravelers =
+            localStorage.getItem("triply-default-travelers");
+
+        if (travelersInput && savedDefaultTravelers) {
+            travelersInput.value = savedDefaultTravelers;
+        }
     if (tripForm) {
 
         tripForm.addEventListener("submit", (event) => {
@@ -1547,6 +1555,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
         displayFAQs();
 
+    }
+
+
+    /* =====================================
+    TRIPLY - SERVICE WORKER REGISTRATION
+    ===================================== */
+
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js")
+                .then(registration => {
+                    console.log(
+                        "Triply service worker registered:",
+                        registration.scope
+                    );
+                })
+                .catch(error => {
+                    console.error(
+                        "Triply service worker registration failed:",
+                        error
+                    );
+                });
+        });
     }
 
 });

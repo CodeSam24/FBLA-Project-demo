@@ -1,0 +1,20 @@
+
+{
+    "name": "Triply - Group Trip Planner",
+    "short_name": "Triply",
+    "description": "Plan trips, organize groups, manage budgets, and make memories together.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#0F1115",
+    "theme_color": "#0F1115",
+    "icons": [
+        {
+            "src": "./assets/triply-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}
